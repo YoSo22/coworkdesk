@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoworkDesk — бронирование мест</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap">
+      <h1>CoworkDesk</h1>
+      <p class="tagline">Бронирование рабочих мест в коворкинге</p>
+      <div id="userBar" class="user-bar hidden">
+        <span id="userGreeting"></span>
+        <button type="button" id="btnLogout" class="btn btn-ghost">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Вход / регистрация -->
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="login">Вход</button>
+        <button type="button" class="tab" data-tab="register">Регистрация</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <label>Email <input type="email" name="email" required placeholder="ivan@example.com"></label>
+        <label>Пароль <input type="password" name="password" required placeholder="user123"></label>
+        <button type="submit" class="btn btn-primary">Войти</button>
+        <p class="hint">Тест: ivan@example.com / user123 · admin@coworkdesk.local / admin123</p>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <label>Email <input type="email" name="email" required></label>
+        <label>Имя <input type="text" name="name" required></label>
+        <label>Пароль <input type="password" name="password" required minlength="4"></label>
+        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+      </form>
+      <p id="authError" class="error hidden"></p>
+    </section>
+
+    <!-- Основное приложение -->
+    <section id="appSection" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>Поиск свободных мест</h2>
+          <form id="searchForm" class="form-row">
+            <label>Начало <input type="datetime-local" name="start" required></label>
+            <label>Конец <input type="datetime-local" name="end" required></label>
+            <label>Зона
+              <select name="zone" id="zoneSelect">
+                <option value="">Все зоны</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary">Найти</button>
+          </form>
+          <div id="desksList" class="desks-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Мои брони</h2>
+          <button type="button" id="btnRefreshBookings" class="btn btn-ghost">Обновить</button>
+          <div id="bookingsList" class="bookings-list"></div>
+        </div>
+      </div>
+
+      <div id="adminSection" class="card hidden admin-card">
+        <h2>Администрирование</h2>
+        <div class="admin-grid">
+          <div>
+            <h3>Отчёт о загрузке</h3>
+            <form id="reportForm" class="form-row">
+              <label>С <input type="datetime-local" name="start" required></label>
+              <label>По <input type="datetime-local" name="end" required></label>
+              <button type="submit" class="btn btn-primary">Построить</button>
+            </form>
+            <div id="reportOut"></div>
+          </div>
+          <div>
+            <h3>Добавить место</h3>
+            <form id="addDeskForm" class="form-col">
+              <label>Зона <select name="zoneId" id="adminZoneSelect"></select></label>
+              <label>Код <input name="code" placeholder="A-099" required></label>
+              <label><input type="checkbox" name="hasMonitor"> Монитор</label>
+              <label><input type="checkbox" name="nearWindow"> У окна</label>
+              <button type="submit" class="btn btn-primary">Добавить</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p id="toast" class="toast hidden"></p>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

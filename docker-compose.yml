@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    container_name: coworkdesk_pg
+    environment:
+      POSTGRES_DB: coworkdesk
+      POSTGRES_USER: coworker
+      POSTGRES_PASSWORD: coworkpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - coworkdesk_pgdata:/var/lib/postgresql/data
+      # SQL из ./sql выполняется автоматически при первом старте контейнера
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coworker -d coworkdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  coworkdesk_pgdata:
